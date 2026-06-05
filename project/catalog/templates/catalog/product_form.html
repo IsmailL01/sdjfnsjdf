@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if form.instance.pk %}Редактирование товара{% else %}Новый товар{% endif %} — KitchenStore
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Каталог</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        {% if form.instance.pk %}Редактирование{% else %}Новый товар{% endif %}
+      </li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-4">
+    {% if form.instance.pk %}Редактировать товар «{{ form.instance.name }}»{% else %}Добавить товар{% endif %}
+  </h1>
+
+  {% if form.instance.pk and form.instance.image %}
+    <img src="{{ form.instance.image.url }}" alt="Текущее изображение" style="max-height:120px" class="mb-3 d-block rounded">
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">
+      {% if form.instance.pk %}Сохранить{% else %}Создать{% endif %}
+    </button>
+    <a href="{% url 'product_list' %}" class="btn btn-secondary">Отмена</a>
+  </form>
+</div>
+{% endblock %}

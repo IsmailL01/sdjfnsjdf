@@ -1,0 +1,49 @@
+:root {
+    --bs-body-bg: #fdf9f4;
+    --bs-body-color: #2b2b2b;
+    --kitchen-accent: #c9572c;
+    --kitchen-accent-dark: #a8451f;
+}
+
+body {
+    background-color: var(--bs-body-bg);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--kitchen-accent);
+    --bs-btn-border-color: var(--kitchen-accent);
+    --bs-btn-hover-bg: var(--kitchen-accent-dark);
+    --bs-btn-hover-border-color: var(--kitchen-accent-dark);
+    --bs-btn-active-bg: #8e3a19;
+    --bs-btn-active-border-color: #8e3a19;
+}
+
+.navbar-brand {
+    color: var(--kitchen-accent) !important;
+}
+
+.product-card {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-top {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.no-image {
+    aspect-ratio: 4 / 3;
+    background: #f0e8dc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 0.95rem;
+}

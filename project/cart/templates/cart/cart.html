@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Корзина — KitchenStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">Корзина</h1>
+
+    {% if items %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Товар</th>
+                        <th scope="col" class="text-center">Кол-во</th>
+                        <th scope="col" class="text-end">Цена</th>
+                        <th scope="col" class="text-end">Сумма</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td class="text-center">{{ item.qty }}</td>
+                            <td class="text-end text-nowrap">{{ item.price|floatformat:2 }} ₽</td>
+                            <td class="text-end text-nowrap fw-bold">{{ item.line_total|floatformat:2 }} ₽</td>
+                            <td class="text-center">
+                                <form method="post" action="{% url 'cart_remove' item.id %}" class="m-0">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="table-light">
+                        <td colspan="3" class="text-end fw-bold fs-5">Итого:</td>
+                        <td colspan="2" class="text-end fw-bold fs-5">{{ total|floatformat:2 }} ₽</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <form method="post" action="{% url 'checkout' %}" class="mt-3 text-end">
+            <button type="submit" class="btn btn-success btn-lg">Создать заказ</button>
+        </form>
+    {% else %}
+        <div class="alert alert-info text-center py-5 fs-5" role="alert">Корзина пуста</div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ shop.name }} — KitchenStore{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'shop_list' %}">Магазины</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ shop.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row mb-4">
+    <div class="col-md-5 mb-3">
+      {% if shop.photo %}
+        <img src="{{ shop.photo.url }}" alt="{{ shop.name }}" class="img-fluid rounded">
+      {% else %}
+        <div class="no-image rounded p-5 text-center">Нет фото</div>
+      {% endif %}
+    </div>
+    <div class="col-md-7">
+      <h1>{{ shop.name }}</h1>
+      <ul class="list-unstyled mt-3">
+        <li><strong>Адрес:</strong> {{ shop.address }}</li>
+        {% if shop.phone %}<li><strong>Телефон:</strong> {{ shop.phone }}</li>{% endif %}
+        {% if shop.working_hours %}<li><strong>Часы работы:</strong> {{ shop.working_hours }}</li>{% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-4 d-flex flex-wrap gap-2">
+    <a href="{% url 'shop_list' %}" class="btn btn-outline-primary">← Все магазины</a>
+    {% if user.is_staff %}
+    <a href="{% url 'shop_update' shop.pk %}" class="btn btn-primary">Изменить</a>
+    <a href="{% url 'shop_delete' shop.pk %}" class="btn btn-danger">Удалить</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

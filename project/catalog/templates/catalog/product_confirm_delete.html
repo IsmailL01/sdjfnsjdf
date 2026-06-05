@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Удаление товара — KitchenStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Каталог</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Удаление</li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-3">Удалить товар?</h1>
+
+  <div class="alert alert-warning">
+    Вы собираетесь удалить товар <strong>«{{ product.name }}»</strong>
+    (цена {{ product.price|floatformat:2 }} ₽). Это действие нельзя отменить.
+  </div>
+
+  <form method="post">
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a href="{% url 'product_detail' product.pk %}" class="btn btn-secondary">Отмена</a>
+  </form>
+</div>
+{% endblock %}

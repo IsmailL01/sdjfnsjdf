@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Главная — KitchenStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-3">
+            <h1 class="display-5 fw-bold">Добро пожаловать в KitchenStore</h1>
+            <p class="col-md-8 fs-4">Качественные товары для кухни — от сковородок до электротехники.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-primary btn-lg me-2">Перейти в каталог</a>
+            <a href="{% url 'info' %}" class="btn btn-outline-primary btn-lg">О компании</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <h3>Широкий выбор</h3>
+            <p>Сотни товаров для готовки и сервировки в одном месте.</p>
+        </div>
+        <div class="col-md-4">
+            <h3>Качество</h3>
+            <p>Только проверенные бренды и материалы.</p>
+        </div>
+        <div class="col-md-4">
+            <h3>Удобство</h3>
+            <p>Быстрый поиск товаров и удобная корзина.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

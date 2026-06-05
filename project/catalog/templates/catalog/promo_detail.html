@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ promo.title }} — KitchenStore{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'promo_list' %}">Акции</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ promo.title }}</li>
+    </ol>
+  </nav>
+
+  {% if promo.banner %}
+    <img src="{{ promo.banner.url }}" alt="{{ promo.title }}" class="img-fluid rounded mb-4 w-100">
+  {% endif %}
+
+  <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+    <h1 class="mb-0">{{ promo.title }}</h1>
+    {% if promo.discount_percent %}<span class="badge bg-danger fs-4">-{{ promo.discount_percent }}%</span>{% endif %}
+  </div>
+  <p class="text-muted mb-3">С {{ promo.start_date|date:"d.m.Y" }} по {{ promo.end_date|date:"d.m.Y" }}</p>
+  {% if promo.description %}<p class="mb-4">{{ promo.description }}</p>{% endif %}
+
+  <h2 class="h4 mb-3">Товары в акции</h2>
+  {% if promo.products.all %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+      {% for product in promo.products.all %}
+        <div class="col">
+          <a href="{% url 'product_detail' product.pk %}" class="text-decoration-none text-reset">
+            <div class="card h-100 product-card">
+              {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+              {% else %}
+                <div class="card-img-top no-image">Нет фото</div>
+              {% endif %}
+              <div class="card-body">
+                <h6 class="card-title mb-1">{{ product.name }}</h6>
+                <p class="fw-bold mb-0">{{ product.price|floatformat:2 }} ₽</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">В акции пока нет товаров.</p>
+  {% endif %}
+
+  <a href="{% url 'promo_list' %}" class="btn btn-outline-primary mt-3">← Все акции</a>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Удаление магазина — KitchenStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'shop_list' %}">Магазины</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'shop_detail' shop.pk %}">{{ shop.name }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Удаление</li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-3">Удалить магазин?</h1>
+
+  <div class="alert alert-warning">
+    Вы собираетесь удалить магазин <strong>«{{ shop.name }}»</strong>
+    по адресу {{ shop.address }}. Это действие нельзя отменить.
+
+  </div>
+
+  <form method="post">
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a href="{% url 'shop_detail' shop.pk %}" class="btn btn-secondary">Отмена</a>
+  </form>
+</div>
+{% endblock %}

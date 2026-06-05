@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Удаление отзыва — KitchenStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'review_list' %}">Отзывы</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Удаление</li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-3">Удалить отзыв?</h1>
+
+  <div class="alert alert-warning">
+    Вы собираетесь удалить отзыв от <strong>«{{ review.author_name }}»</strong>
+    с оценкой <strong>{{ review.rating }}/5</strong> на товар
+    <a href="{% url 'product_detail' review.product.pk %}">{{ review.product.name }}</a>.
+    Это действие нельзя отменить.
+  </div>
+
+  <form method="post">
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a href="{% url 'review_list' %}" class="btn btn-secondary">Отмена</a>
+  </form>
+</div>
+{% endblock %}

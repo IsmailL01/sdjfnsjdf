@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Заказ #{{ order.pk }} оформлен — KitchenStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-3">Заказ оформлен</h1>
+    <p class="text-muted">
+        Заказ #{{ order.pk }} &mdash; {{ order.created_at }}
+    </p>
+
+    <div class="table-responsive mb-3">
+        <table class="table table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Товар</th>
+                    <th scope="col" class="text-center">Кол-во</th>
+                    <th scope="col" class="text-end">Цена на момент заказа</th>
+                    <th scope="col" class="text-end">Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td class="text-center">{{ item.quantity }}</td>
+                        <td class="text-end text-nowrap">{{ item.price|floatformat:2 }} ₽</td>
+                        <td class="text-end text-nowrap fw-bold">{{ item.line_total|floatformat:2 }} ₽</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="table-light">
+                    <td colspan="3" class="text-end fw-bold fs-5">Итого:</td>
+                    <td class="text-end fw-bold fs-5">{{ order.total|floatformat:2 }} ₽</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <a href="{% url 'product_list' %}" class="btn btn-primary">Продолжить покупки</a>
+</div>
+{% endblock %}

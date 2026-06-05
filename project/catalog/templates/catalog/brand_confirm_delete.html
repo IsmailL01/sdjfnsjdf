@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Удаление бренда — KitchenStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'brand_list' %}">Бренды</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'brand_detail' brand.pk %}">{{ brand.name }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Удаление</li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-3">Удалить бренд?</h1>
+
+  <div class="alert alert-warning">
+    Вы собираетесь удалить бренд <strong>«{{ brand.name }}»</strong>.
+    Это действие нельзя отменить.
+  </div>
+
+  <form method="post">
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a href="{% url 'brand_detail' brand.pk %}" class="btn btn-secondary">Отмена</a>
+  </form>
+</div>
+{% endblock %}

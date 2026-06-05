@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if form.instance.pk %}Редактирование отзыва{% else %}Новый отзыв{% endif %} — KitchenStore
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'review_list' %}">Отзывы</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        {% if form.instance.pk %}Редактирование{% else %}Новый отзыв{% endif %}
+      </li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-4">
+    {% if form.instance.pk %}Редактировать отзыв «{{ form.instance.author_name }}»{% else %}Добавить отзыв{% endif %}
+  </h1>
+
+  <form method="post" novalidate>
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">
+      {% if form.instance.pk %}Сохранить{% else %}Создать{% endif %}
+    </button>
+    <a href="{% url 'review_list' %}" class="btn btn-secondary">Отмена</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Корзина — KitchenStore{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4">Корзина</h1>
+  <div class="alert alert-info" role="alert">
+    Корзина пуста — добавьте товары из каталога.
+  </div>
+  <a href="{% url 'product_list' %}" class="btn btn-primary">Перейти в каталог</a>
+</div>
+{% endblock %}

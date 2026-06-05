@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — KitchenStore{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Каталог</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row">
+    <div class="col-md-7 mb-4">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded">
+      {% else %}
+        <div class="no-image rounded p-5 text-center">Нет фото</div>
+      {% endif %}
+    </div>
+    <div class="col-md-5">
+      <h1>{{ product.name }}</h1>
+      <p class="fs-3 fw-bold mb-3">{{ product.price|floatformat:2 }} ₽</p>
+      <p>{{ product.description }}</p>
+
+      <div class="mt-4">
+        <h2 class="h5">Характеристики</h2>
+        <ul class="list-unstyled">
+          {% if product.category %}<li>Категория: <a href="{% url 'category_detail' product.category.pk %}">{{ product.category.name }}</a></li>{% endif %}
+          {% if product.brand %}<li>Бренд: <a href="{% url 'brand_detail' product.brand.pk %}">{{ product.brand.name }}</a></li>{% endif %}
+          {% if product.manufacturer %}<li>Производитель: {{ product.manufacturer.name }}{% if product.manufacturer.country %} ({{ product.manufacturer.country }}){% endif %}</li>{% endif %}
+          {% if product.materials.all %}<li>Материалы: {% for m in product.materials.all %}{{ m.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</li>{% endif %}
+        </ul>
+      </div>
+
+      <div class="mt-4 d-flex flex-wrap gap-2">
+        <a href="{% url 'product_list' %}" class="btn btn-outline-primary">← Вернуться в каталог</a>
+        {% if user.is_staff %}
+        <a href="{% url 'product_update' product.pk %}" class="btn btn-primary">Изменить</a>
+        <a href="{% url 'product_delete' product.pk %}" class="btn btn-danger">Удалить</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <h2 class="h4">Отзывы</h2>
+    {% if user.is_staff %}<a href="{% url 'review_create' %}" class="btn btn-sm btn-outline-primary mb-3">+ Добавить отзыв</a>{% endif %}
+    {% if product.reviews.all %}
+      <div class="row">
+        {% for review in product.reviews.all %}
+          <div class="col-md-6 mb-3">
+            <div class="card">
+              <div class="card-body">
+                <h6 class="card-title mb-1">{{ review.author_name }}</h6>
+                <p class="text-warning mb-2">Оценка: {{ review.rating }} из 5</p>
+                <p class="card-text">{{ review.text }}</p>
+                <small class="text-muted">{{ review.created_at|date:"d.m.Y" }}</small>
+                {% if user.is_staff %}
+                <div class="mt-2 d-flex gap-2">
+                  <a href="{% url 'review_update' review.pk %}" class="btn btn-sm btn-outline-primary">Изменить</a>
+                  <a href="{% url 'review_delete' review.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">Отзывов пока нет.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

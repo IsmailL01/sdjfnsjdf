@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Бренды — KitchenStore{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4">Бренды</h1>
+  {% if user.is_staff %}<a href="{% url 'brand_create' %}" class="btn btn-primary mb-4">+ Добавить бренд</a>{% endif %}
+  {% if brands %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for brand in brands %}
+        <div class="col">
+          <a href="{% url 'brand_detail' brand.pk %}" class="text-decoration-none text-reset">
+            <div class="card h-100 product-card">
+              {% if brand.logo %}
+                <img src="{{ brand.logo.url }}" class="card-img-top" alt="{{ brand.name }}">
+              {% else %}
+                <div class="card-img-top no-image">Нет фото</div>
+              {% endif %}
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ brand.name }}</h5>
+                {% if brand.country %}<p class="text-muted small mb-1">Страна: {{ brand.country }}</p>{% endif %}
+                {% if brand.founded_year %}<p class="text-muted small mb-0">С {{ brand.founded_year }} года</p>{% endif %}
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">Пока нет брендов</div>
+  {% endif %}
+</div>
+{% endblock %}

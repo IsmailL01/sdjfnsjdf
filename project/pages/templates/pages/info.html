@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Информация о компании — KitchenStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">Информация о компании</h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            <h2 class="h4">Наша миссия</h2>
+            <p>Мы помогаем людям готовить дома вкуснее и удобнее, предлагая качественные товары для кухни по понятным ценам.</p>
+            <p>В нашем ассортименте — посуда, утварь, инструменты и мелкая бытовая техника от проверенных производителей.</p>
+
+            <h2 class="h4 mt-4">История</h2>
+            <p>KitchenStore работает с 2020 года и за это время сформировал ассортимент из товаров для приготовления, хранения и сервировки еды.</p>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h4 card-title">Контакты</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li>Адрес: Москва, ул. Кулинарная, 1</li>
+                        <li>Телефон: +7 (495) 123-45-67</li>
+                        <li>Email: <a href="mailto:info@kitchenstore.example">info@kitchenstore.example</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Все отзывы — KitchenStore{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4">Все отзывы</h1>
+  {% if user.is_staff %}<a href="{% url 'review_create' %}" class="btn btn-primary mb-4">+ Добавить отзыв</a>{% endif %}
+  {% if reviews %}
+  <div class="row row-cols-1 row-cols-md-2 g-3">
+    {% for review in reviews %}
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h6 class="card-title mb-1">{{ review.author_name }}</h6>
+          <p class="text-warning mb-2">Оценка: {{ review.rating }} из 5</p>
+          <p class="card-text">{{ review.text|truncatechars:200 }}</p>
+          <p class="text-muted small mb-1">Товар: <a href="{% url 'product_detail' review.product.pk %}">{{ review.product.name }}</a></p>
+          <small class="text-muted">{{ review.created_at|date:"d.m.Y" }}</small>
+          {% if user.is_staff %}
+          <div class="mt-2 d-flex gap-2">
+            <a href="{% url 'review_update' review.pk %}" class="btn btn-sm btn-outline-primary">Изменить</a>
+            <a href="{% url 'review_delete' review.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert alert-info">Отзывов пока нет</div>
+  {% endif %}
+</div>
+{% endblock %}
